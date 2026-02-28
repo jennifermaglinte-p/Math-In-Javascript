@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math in JavaScript</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #000000, #0a1f44);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .card {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 20px;
+        width: 750px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0a1f44;   /* BLUE */
+        margin-bottom: 30px;
+        font-weight: 700;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: nowrap;
+    }
+
+    label {
+        font-weight: 600;
+        color: #0a1f44;
+        white-space: nowrap;
+    }
+
+    input {
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        width: 140px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    select {
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        width: 70px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+        border-color: #0a1f44;
+        box-shadow: 0 0 6px #0a1f44;
+    }
+
+    button {
+        background-color: #0a1f44;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #123a80;
+    }
+
+    #result {
+        margin-top: 15px;
+        font-weight: bold;
+        font-size: 18px;
+        color: #0a1f44;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h2>Math in JavaScript</h2>
+
+    <div class="row">
+        <label>First Number:</label>
+        <input type="number" id="num1">
+
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+
+        <label>Second Number:</label>
+        <input type="number" id="num2">
+    </div>
+
+    <button onclick="solve()">Solve</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+    function solve() {
+        let num1 = parseFloat(document.getElementById("num1").value);
+        let num2 = parseFloat(document.getElementById("num2").value);
+        let operator = document.getElementById("operator").value;
+        let result;
+
+        if (isNaN(num1) || isNaN(num2)) {
+            document.getElementById("result").innerHTML = "Please enter valid numbers.";
+            return;
+        }
+
+        switch (operator) {
+            case "+": result = num1 + num2; break;
+            case "-": result = num1 - num2; break;
+            case "*": result = num1 * num2; break;
+            case "/":
+                if (num2 === 0) {
+                    document.getElementById("result").innerHTML = "Cannot divide by zero.";
+                    return;
+                }
+                result = num1 / num2;
+                break;
+        }
+
+        document.getElementById("result").innerHTML = "Result: " + result;
+    }
+</script>
+
+</body>
+</html>
